@@ -1,5 +1,5 @@
 name: packman_kot_app
-description: "Restaurant KOT (Packman Solution) Ordering Application."
+description: "Packman Solution Ordering Application."
 publish_to: 'none'
 
 version: 1.0.0+1

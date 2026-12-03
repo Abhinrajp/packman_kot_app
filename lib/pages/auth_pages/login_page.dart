@@ -101,7 +101,9 @@ class _LoginPageState extends State<LoginPage> {
                             borderRadius: BorderRadius.circular(20),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.primary.withValues(alpha: 0.25),
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.25,
+                                ),
                                 blurRadius: 16,
                                 offset: const Offset(0, 6),
                               ),
@@ -121,13 +123,13 @@ class _LoginPageState extends State<LoginPage> {
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        'Sign in with your POS terminal credentials',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                      ),
+                      // Text(
+                      //   'Sign in with your POS terminal credentials',
+                      //   textAlign: TextAlign.center,
+                      //   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      //     color: AppColors.textSecondary,
+                      //   ),
+                      // ),
                       const SizedBox(height: 22),
                       Card(
                         child: Padding(
@@ -137,51 +139,51 @@ class _LoginPageState extends State<LoginPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                        vertical: 5,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.secondaryLight,
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: const Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.dns_outlined,
-                                            size: 14,
-                                            color: AppColors.secondary,
-                                          ),
-                                          SizedBox(width: 5),
-                                          Text(
-                                            'DB: $CLIENT_DB',
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w600,
-                                              color: AppColors.textPrimary,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const Spacer(),
-                                    TextButton.icon(
-                                      onPressed: _fillQuickTestDefaults,
-                                      icon: const Icon(
-                                        Icons.restart_alt_rounded,
-                                        size: 16,
-                                      ),
-                                      label: const Text(
-                                        'Defaults',
-                                        style: TextStyle(fontSize: 12),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                // Row(
+                                //   children: [
+                                //     Container(
+                                //       padding: const EdgeInsets.symmetric(
+                                //         horizontal: 10,
+                                //         vertical: 5,
+                                //       ),
+                                //       decoration: BoxDecoration(
+                                //         color: AppColors.secondaryLight,
+                                //         borderRadius: BorderRadius.circular(20),
+                                //       ),
+                                //       child: const Row(
+                                //         mainAxisSize: MainAxisSize.min,
+                                //         children: [
+                                //           Icon(
+                                //             Icons.dns_outlined,
+                                //             size: 14,
+                                //             color: AppColors.secondary,
+                                //           ),
+                                //           SizedBox(width: 5),
+                                //           Text(
+                                //             'DB: $CLIENT_DB',
+                                //             style: TextStyle(
+                                //               fontSize: 12,
+                                //               fontWeight: FontWeight.w600,
+                                //               color: AppColors.textPrimary,
+                                //             ),
+                                //           ),
+                                //         ],
+                                //       ),
+                                //     ),
+                                //     const Spacer(),
+                                //     TextButton.icon(
+                                //       onPressed: _fillQuickTestDefaults,
+                                //       icon: const Icon(
+                                //         Icons.restart_alt_rounded,
+                                //         size: 16,
+                                //       ),
+                                //       label: const Text(
+                                //         'Defaults',
+                                //         style: TextStyle(fontSize: 12),
+                                //       ),
+                                //     ),
+                                //   ],
+                                // ),
                                 const SizedBox(height: 8),
                                 Row(
                                   children: [
@@ -194,9 +196,9 @@ class _LoginPageState extends State<LoginPage> {
                                         keyboardType: TextInputType.number,
                                         validator: (v) =>
                                             ValidationAuth.validatePositiveInt(
-                                          v,
-                                          'Branch ID',
-                                        ),
+                                              v,
+                                              'Branch ID',
+                                            ),
                                       ),
                                     ),
                                     const SizedBox(width: 10),
@@ -209,9 +211,9 @@ class _LoginPageState extends State<LoginPage> {
                                         keyboardType: TextInputType.number,
                                         validator: (v) =>
                                             ValidationAuth.validatePositiveInt(
-                                          v,
-                                          'Counter ID',
-                                        ),
+                                              v,
+                                              'Counter ID',
+                                            ),
                                       ),
                                     ),
                                   ],
@@ -219,15 +221,14 @@ class _LoginPageState extends State<LoginPage> {
                                 CustomTextField(
                                   labelText: 'Series ID',
                                   text: 'e.g. 1',
-                                  iconData:
-                                      Icons.confirmation_number_outlined,
+                                  iconData: Icons.confirmation_number_outlined,
                                   controller: _seriesController,
                                   keyboardType: TextInputType.number,
                                   validator: (v) =>
                                       ValidationAuth.validatePositiveInt(
-                                    v,
-                                    'Series ID',
-                                  ),
+                                        v,
+                                        'Series ID',
+                                      ),
                                 ),
                                 CustomTextField(
                                   labelText: 'POS Password / PIN',
@@ -261,8 +262,9 @@ class _LoginPageState extends State<LoginPage> {
                                       color: AppColors.errorLight,
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
-                                        color: AppColors.error
-                                            .withValues(alpha: 0.35),
+                                        color: AppColors.error.withValues(
+                                          alpha: 0.35,
+                                        ),
                                       ),
                                     ),
                                     child: Row(
@@ -303,14 +305,14 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      Text(
-                        'Endpoint: $BASE_URL',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              fontSize: 11,
-                              color: AppColors.textSecondary,
-                            ),
-                      ),
+                      // Text(
+                      //   'Endpoint: $BASE_URL',
+                      //   textAlign: TextAlign.center,
+                      //   style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      //         fontSize: 11,
+                      //         color: AppColors.textSecondary,
+                      //       ),
+                      // ),
                     ],
                   );
                 },

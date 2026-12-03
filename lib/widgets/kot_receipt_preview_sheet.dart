@@ -80,16 +80,12 @@ Future<void> showKotSuccessAndPrintDialog(
                             children: [
                               Text(
                                 'KOT Submitted!',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleLarge
+                                style: Theme.of(context).textTheme.titleLarge
                                     ?.copyWith(color: AppColors.success),
                               ),
                               Text(
                                 response?.displayReference ?? 'KOT Confirmed',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleSmall
+                                style: Theme.of(context).textTheme.titleSmall
                                     ?.copyWith(color: AppColors.textPrimary),
                               ),
                             ],
@@ -266,8 +262,7 @@ Future<void> showKotSuccessAndPrintDialog(
                           child: OutlinedButton.icon(
                             onPressed: printStatus == KotPrintStatus.printing
                                 ? null
-                                : () =>
-                                    kotProvider.openSystemPrintForLastKot(),
+                                : () => kotProvider.openSystemPrintForLastKot(),
                             icon: const Icon(
                               Icons.picture_as_pdf_outlined,
                               size: 18,
@@ -321,7 +316,7 @@ Future<void> showPrinterSettingsDialog(BuildContext context) async {
               children: [
                 Icon(Icons.print_rounded, color: AppColors.primary),
                 SizedBox(width: 8),
-                Text('KOT Printer Setup'),
+                Text('Printer Setup'),
               ],
             ),
             content: Form(
@@ -335,71 +330,74 @@ Future<void> showPrinterSettingsDialog(BuildContext context) async {
                       contentPadding: EdgeInsets.zero,
                       title: const Text(
                         'Auto-print after KOT success',
-                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       activeThumbColor: AppColors.primary,
                       value: autoPrint,
                       onChanged: (v) => setState(() => autoPrint = v),
                     ),
-                    const Divider(),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Printer Output Mode',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    SegmentedButton<KotPrintMode>(
-                      segments: const [
-                        ButtonSegment(
-                          value: KotPrintMode.systemPdfThermal,
-                          label: Text('System / PDF'),
-                          icon: Icon(Icons.picture_as_pdf_outlined, size: 16),
-                        ),
-                        ButtonSegment(
-                          value: KotPrintMode.networkEscPos,
-                          label: Text('ESC/POS LAN'),
-                          icon: Icon(Icons.lan_outlined, size: 16),
-                        ),
-                      ],
-                      selected: {selectedMode},
-                      onSelectionChanged: (values) {
-                        setState(() => selectedMode = values.first);
-                      },
-                    ),
-                    if (selectedMode == KotPrintMode.networkEscPos) ...[
-                      const SizedBox(height: 14),
-                      TextFormField(
-                        controller: hostController,
-                        decoration: const InputDecoration(
-                          labelText: 'Thermal Printer IP',
-                          hintText: '192.168.1.100',
-                          prefixIcon: Icon(Icons.router_outlined),
-                        ),
-                        validator: (v) {
-                          if (selectedMode == KotPrintMode.networkEscPos &&
-                              (v == null || v.trim().isEmpty)) {
-                            return 'Enter thermal printer IP address';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      TextFormField(
-                        controller: portController,
-                        keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'ESC/POS Port',
-                          hintText: '9100',
-                          prefixIcon: Icon(Icons.numbers_rounded),
-                        ),
-                        validator: ValidationAuth.validatePrinterPort,
-                      ),
-                    ],
+                    // const Divider(),
+                    // const SizedBox(height: 8),
+                    // const Text(
+                    //   'Printer Output Mode',
+                    //   style: TextStyle(
+                    //     fontSize: 12,
+                    //     fontWeight: FontWeight.w600,
+                    //     color: AppColors.textSecondary,
+                    //   ),
+                    // ),
+                    // const SizedBox(height: 8),
+                    // SegmentedButton<KotPrintMode>(
+                    //   segments: const [
+                    //     ButtonSegment(
+                    //       value: KotPrintMode.systemPdfThermal,
+                    //       label: Text('System / PDF'),
+                    //       icon: Icon(Icons.picture_as_pdf_outlined, size: 16),
+                    //     ),
+                    //     ButtonSegment(
+                    //       value: KotPrintMode.networkEscPos,
+                    //       label: Text('ESC/POS LAN'),
+                    //       icon: Icon(Icons.lan_outlined, size: 16),
+                    //     ),
+                    //   ],
+                    //   selected: {selectedMode},
+                    //   onSelectionChanged: (values) {
+                    //     setState(() => selectedMode = values.first);
+                    //   },
+                    // ),
+                    // if (selectedMode == KotPrintMode.networkEscPos) ...[
+                    //   const SizedBox(height: 14),
+                    //   TextFormField(
+                    //     controller: hostController,
+                    //     decoration: const InputDecoration(
+                    //       labelText: 'Thermal Printer IP',
+                    //       hintText: '192.168.1.100',
+                    //       prefixIcon: Icon(Icons.router_outlined),
+                    //     ),
+                    //     validator: (v) {
+                    //       if (selectedMode == KotPrintMode.networkEscPos &&
+                    //           (v == null || v.trim().isEmpty)) {
+                    //         return 'Enter thermal printer IP address';
+                    //       }
+                    //       return null;
+                    //     },
+                    //   ),
+                    //   const SizedBox(height: 10),
+                    //   TextFormField(
+                    //     controller: portController,
+                    //     keyboardType: TextInputType.number,
+                    //     decoration: const InputDecoration(
+                    //       labelText: 'ESC/POS Port',
+                    //       hintText: '9100',
+                    //       prefixIcon: Icon(Icons.numbers_rounded),
+                    //     ),
+                    //     validator: ValidationAuth.validatePrinterPort,
+                    //   ),
                   ],
+                  // ],
                 ),
               ),
             ),
